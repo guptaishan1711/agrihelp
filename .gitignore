@@ -1,0 +1,26 @@
+# KisanMitra – .gitignore
+# Files and folders that should NOT be uploaded to GitHub
+
+# ---- SENSITIVE FILES ----
+# Never upload database credentials!
+php/db_connect.php
+
+# ---- SYSTEM FILES ----
+.DS_Store          # Mac system file
+Thumbs.db          # Windows thumbnail cache
+desktop.ini
+
+# ---- PHP LOGS ----
+*.log
+error_log
+
+# ---- IDE/EDITOR FILES ----
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ---- TEMPORARY FILES ----
+*.tmp
+*.swp
+*~

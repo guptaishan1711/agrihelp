@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – KisanMitra</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo"><span class="emoji">🌾</span><span>KisanMitra</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html"     data-key="nav-home">Home</a></li>
+        <li><a href="crop.html"         data-key="nav-crop">Crop Advice</a></li>
+        <li><a href="pest.html"         data-key="nav-pest">Pest &amp; Disease</a></li>
+        <li><a href="schemes.html"      data-key="nav-schemes">Govt. Schemes</a></li>
+        <li><a href="contact.html"      data-key="nav-contact" class="active">Contact</a></li>
+        <li><button class="lang-btn" data-key="lang-btn" onclick="toggleLanguage()">हिंदी</button></li>
+      </ul>
+      <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1 data-key="contact-title">📞 Contact &amp; Ask an Expert</h1>
+    <p data-key="contact-sub">Have a question? Our agricultural experts are here to help.</p>
+  </div>
+
+  <!-- SUCCESS MESSAGE (hidden by default) -->
+  <div class="container" style="padding-top:20px">
+    <div id="contact-success" class="alert alert-success" style="display:none; font-size:1rem">
+      ✅ Your message has been sent successfully! Our expert will contact you within 24 hours.
+    </div>
+  </div>
+
+  <!-- CONTACT GRID -->
+  <div class="contact-grid container">
+
+    <!-- LEFT: Contact Info -->
+    <div class="contact-info">
+      <h3>📍 Get in Touch</h3>
+
+      <div class="contact-item">
+        <span class="ci-icon">📞</span>
+        <div>
+          <strong>Kisan Helpline (Free)</strong>
+          <p>1800-180-1551</p>
+          <p>Mon–Sat: 6 AM – 10 PM</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="ci-icon">📧</span>
+        <div>
+          <strong>Email Us</strong>
+          <p>help@kisanmitra.in</p>
+          <p>Reply within 24 hours</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="ci-icon">🌐</span>
+        <div>
+          <strong>Official Agriculture Portal</strong>
+          <p>agri.gov.in / farmer.gov.in</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="ci-icon">📱</span>
+        <div>
+          <strong>WhatsApp Helpline</strong>
+          <p>+91-9999-001-551</p>
+          <p>Send "HELP" to get started</p>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div style="margin-top:30px">
+        <h3 style="color:var(--green-dark); margin-bottom:15px">❓ Common Questions</h3>
+
+        <details style="margin-bottom:12px; background:var(--green-pale); padding:14px; border-radius:8px; cursor:pointer">
+          <summary style="font-weight:600; color:var(--green-dark)">How does crop recommendation work?</summary>
+          <p style="margin-top:10px; color:var(--gray-mid); font-size:0.93rem">
+            Our system matches your soil type, season, rainfall, and temperature against a database of crop suitability data to suggest the best crops for your field.
+          </p>
+        </details>
+
+        <details style="margin-bottom:12px; background:var(--green-pale); padding:14px; border-radius:8px; cursor:pointer">
+          <summary style="font-weight:600; color:var(--green-dark)">How do I apply for PM-KISAN?</summary>
+          <p style="margin-top:10px; color:var(--gray-mid); font-size:0.93rem">
+            Visit pmkisan.gov.in or your nearest Common Service Centre (CSC). Carry your Aadhaar card and bank passbook.
+          </p>
+        </details>
+
+        <details style="background:var(--green-pale); padding:14px; border-radius:8px; cursor:pointer">
+          <summary style="font-weight:600; color:var(--green-dark)">Is this service free for farmers?</summary>
+          <p style="margin-top:10px; color:var(--gray-mid); font-size:0.93rem">
+            Yes, KisanMitra is completely free. All information, recommendations, and expert advice are provided at no cost.
+          </p>
+        </details>
+      </div>
+    </div>
+
+    <!-- RIGHT: Contact Form -->
+    <div class="form-card">
+      <h3 style="color:var(--green-dark); margin-bottom:20px">✉️ Send Your Question</h3>
+
+      <form onsubmit="submitContactForm(event)">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-name" data-key="label-name">Your Name *</label>
+            <input type="text" id="c-name" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="c-phone" data-key="label-phone">Phone Number</label>
+            <input type="tel" id="c-phone" placeholder="+91 XXXXX XXXXX" pattern="[6-9][0-9]{9}" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="c-email" data-key="label-email">Email Address</label>
+          <input type="email" id="c-email" placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="c-topic" data-key="label-topic">Topic *</label>
+          <select id="c-topic" required>
+            <option value="">-- Select Topic --</option>
+            <option>Crop Recommendation</option>
+            <option>Pest / Disease Control</option>
+            <option>Government Scheme Help</option>
+            <option>Fertiliser / Soil Query</option>
+            <option>Market Prices</option>
+            <option>Weather Advisory</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="c-state">Your State</label>
+          <select id="c-state">
+            <option value="">-- Select State --</option>
+            <option>Punjab</option><option>Haryana</option>
+            <option>Uttar Pradesh</option><option>Madhya Pradesh</option>
+            <option>Rajasthan</option><option>Maharashtra</option>
+            <option>Gujarat</option><option>Andhra Pradesh</option>
+            <option>Karnataka</option><option>Tamil Nadu</option>
+            <option>West Bengal</option><option>Bihar</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="c-message" data-key="label-message">Your Question / Message *</label>
+          <textarea id="c-message" rows="5"
+            placeholder="Describe your farming issue or question in detail..." required></textarea>
+        </div>
+
+        <div class="form-group" style="display:flex; align-items:center; gap:10px">
+          <input type="checkbox" id="c-consent" required style="width:auto; margin:0" />
+          <label for="c-consent" style="font-size:0.9rem; color:var(--gray-mid); font-weight:400; margin:0">
+            I agree to be contacted by KisanMitra experts regarding my query.
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:14px; font-size:1.05rem"
+                data-key="btn-send">
+          📤 Send Message
+        </button>
+
+        <p style="text-align:center; margin-top:12px; color:var(--gray-mid); font-size:0.88rem">
+          We typically respond within 24 working hours.
+        </p>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>🌾 KisanMitra</h4>
+        <p>Helping Indian farmers with modern agricultural advice.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="../index.html">Home</a>
+        <a href="crop.html">Crop Recommendation</a>
+        <a href="pest.html">Pest &amp; Disease</a>
+        <a href="schemes.html">Govt. Schemes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <p>📞 1800-180-1551</p>
+        <p>📧 help@kisanmitra.in</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 KisanMitra | BCA Major Project</p>
+    </div>
+  </footer>
+
+  <button id="scrollTop" onclick="scrollToTop()">↑</button>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pest & Disease Guide – KisanMitra</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo"><span class="emoji">🌾</span><span>KisanMitra</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html"       data-key="nav-home">Home</a></li>
+        <li><a href="crop.html"           data-key="nav-crop">Crop Advice</a></li>
+        <li><a href="pest.html"           data-key="nav-pest" class="active">Pest &amp; Disease</a></li>
+        <li><a href="schemes.html"        data-key="nav-schemes">Govt. Schemes</a></li>
+        <li><a href="contact.html"        data-key="nav-contact">Contact</a></li>
+        <li><button class="lang-btn" data-key="lang-btn" onclick="toggleLanguage()">हिंदी</button></li>
+      </ul>
+      <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1 data-key="pest-title">🐛 Pest &amp; Disease Guide</h1>
+    <p data-key="pest-sub">Identify common pests and diseases and learn how to control them</p>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div style="background:white; padding:20px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.07)">
+    <div class="container">
+      <input type="text" id="pest-search" placeholder="🔍 Search pest or disease name..."
+        oninput="searchPests()"
+        style="width:100%; max-width:500px; padding:12px 18px; border:2px solid #ddd;
+               border-radius:25px; font-size:1rem; outline:none; transition:border 0.3s"
+        onfocus="this.style.borderColor='#2e8b57'"
+        onblur="this.style.borderColor='#ddd'" />
+    </div>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div style="padding:25px 20px 0; text-align:center">
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-key="filter-all"    onclick="filterPests('all', this)">All</button>
+      <button class="filter-tab"        data-key="filter-wheat"  onclick="filterPests('wheat', this)">Wheat</button>
+      <button class="filter-tab"        data-key="filter-rice"   onclick="filterPests('rice', this)">Rice</button>
+      <button class="filter-tab"        data-key="filter-cotton" onclick="filterPests('cotton', this)">Cotton</button>
+      <button class="filter-tab"                                  onclick="filterPests('maize', this)">Maize</button>
+      <button class="filter-tab"                                  onclick="filterPests('vegetable', this)">Vegetables</button>
+    </div>
+  </div>
+
+  <!-- PEST CARDS GRID -->
+  <!-- Each card has data-crop attribute for filtering -->
+  <div class="pest-grid container" id="pest-grid">
+
+    <!-- CARD 1: Aphids (Wheat) -->
+    <div class="pest-card" data-crop="wheat" data-name="aphid wheat louse">
+      <div class="pest-card-header">
+        <div class="pest-icon">🪲</div>
+        <div>
+          <span class="pest-tag tag-high" data-key="severity-high">High Risk</span>
+          <h3 style="color:var(--green-dark)">Aphids (माहू)</h3>
+          <small style="color:var(--gray-mid)">Wheat, Mustard, Barley</small>
+        </div>
+      </div>
+      <div class="pest-card-body">
+        <p>Small soft-bodied insects that cluster on leaves and stems, sucking plant sap. Causes yellowing, stunted growth, and sooty mold.</p>
+        <p><strong>Symptoms:</strong> Yellow/curled leaves, sticky honeydew, black sooty mold on leaves.</p>
+        <div class="remedy">
+          🌿 <strong>Remedy:</strong> Spray Imidacloprid 17.8 SL @ 150 ml/acre. Use neem oil (5ml/L) as organic option. Spray in early morning.
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Brown Plant Hopper (Rice) -->
+    <div class="pest-card" data-crop="rice" data-name="brown plant hopper rice bph">
+      <div class="pest-card-header">
+        <div class="pest-icon">🦗</div>
+        <div>
+          <span class="pest-tag tag-high">High Risk</span>
+          <h3 style="color:var(--green-dark)">Brown Plant Hopper (भूरा माहो)</h3>
+          <small style="color:var(--gray-mid)">Rice (Paddy)</small>
+        </div>
+      </div>
+      <div class="pest-card-body">
+        <p>Most destructive rice pest in India. Causes "hopperburn" — circular patches of dried plants in fields.</p>
+        <p><strong>Symptoms:</strong> Circular burnt patches, yellowing from base, lodging in severe cases.</p>
+        <div class="remedy">
+          🌿 <strong>Remedy:</strong> Drain water for 2–3 days. Spray Buprofezin 25 SC @ 800 ml/ha. Avoid excess nitrogen. Use resistant varieties (IR-64, Swarnadhan).
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: Pink Bollworm (Cotton) -->
+    <div class="pest-card" data-crop="cotton" data-name="pink bollworm cotton">
+      <div class="pest-card-header">
+        <div class="pest-icon">🐛</div>
+        <div>
+          <span class="pest-tag tag-high">High Risk</span>
+          <h3 style="color:var(--green-dark)">Pink Bollworm (गुलाबी सुंडी)</h3>
+          <small style="color:var(--gray-mid)">Cotton</small>
+        </div>
+      </div>
+      <div class="pest-card-body">
+        <p>Larvae bore into cotton bolls, destroying fibers and seeds. One of the most serious threats to cotton production.</p>
+        <p><strong>Symptoms:</strong> Entry holes in bolls, pink stained lint, premature boll opening.</p>
+        <div class="remedy">
+          🌿 <strong>Remedy:</strong> Use pheromone traps (5/acre). Spray Chlorpyrifos 20 EC @ 2L/ha. Destroy crop residues after harvest. Use Bt cotton varieties.
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Fall Armyworm (Maize) -->
+    <div class="pest-card" data-crop="maize" data-name="fall armyworm maize corn">
+      <div class="pest-card-header">
+        <div class="pest-icon">🐌</div>
+        <div>
+          <span class="pest-tag tag-high">High Risk</span>
+          <h3 style="color:var(--green-dark)">Fall Armyworm (सेना कीट)</h3>
+          <small style="color:var(--gray-mid)">Maize, Sorghum</small>
+        </div>
+      </div>
+      <div class="pest-card-body">
+        <p>An invasive pest that arrived in India in 2018. Larvae feed on whorl leaves and can destroy the entire plant.</p>
+        <p><strong>Symptoms:</strong> Window pane feeding, ragged holes in leaves, frass (excreta) in whorl.</p>
+        <div class="remedy">
+          🌿 <strong>Remedy:</strong> Apply sand + lime mixture in whorl. Spray Emamectin Benzoate 5 SG @ 200 g/ha. Use fall armyworm traps. Early planting avoids peak pest period.
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5: Blast Disease (Rice) -->
+    <div class="pest-card" data-crop="rice" data-name="blast disease rice fungal">
+      <div class="pest-card-header">
+        <div class="pest-icon">🍂</div>
+        <div>
+          <span class="pest-tag tag-high">High Risk</span>
+          <h3 style="color:var(--green-dark)">Rice Blast (झुलसा रोग)</h3>
+          <small style="color:var(--gray-mid)">Rice (Paddy)</small>
+        </div>
+      </div>
+      <div class="pest-card-body">
+        <p>A fungal disease caused by Magnaporthe oryzae. Can infect leaves, neck, and panicles at any growth stage.</p>
+        <p><strong>Symptoms:</strong> Diamond-shaped gray lesions with brown borders on leaves. Neck rotting in severe cases.</p>
+        <div class="remedy">
+          🌿 <strong>Remedy:</strong> Spray Tricyclazole 75 WP @ 300 g/ha. Avoid excess nitrogen. Drain water periodically. Use resistant varieties (Pusa Basmati 1637).
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6: Wheat Rust -->
+    <div class="pest-card" data-crop="wheat" data-name="rust wheat yellow stripe leaf">
+      <div class="pest-card-header">
+        <div class="pest-icon">🟠</div>
+        <div>
+          <span class="pest-tag tag-medium">Medium Risk</span>
+          <h3 style="color:var(--green-dark)">Wheat Rust (रतुआ)</h3>
+          <small style="color:var(--gray-mid)">Wheat</small>
+        </div>
+      </div>
+      <div class="pest-card-body">
+        <p>Fungal disease with three types: Yellow (stripe), Brown (leaf), and Black (stem) rust. Causes significant yield loss.</p>
+        <p><strong>Symptoms:</strong> Orange/yellow/black pustules on leaves and stems. Premature drying of plants.</p>
+        <div class="remedy">
+          🌿 <strong>Remedy:</strong> Spray Propiconazole 25 EC @ 500 ml/ha. Use rust-resistant varieties (HD-2967, HD-3086). Early sowing avoids peak infection.
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 7: Whitefly (Cotton/Vegetables) -->
+    <div class="pest-card" data-crop="vegetable" data-name="whitefly vegetable tomato cotton virus">
+      <div class="pest-card-header">
+        <div class="pest-icon">🦋</div>
+        <div>
+          <span class="pest-tag tag-medium">Medium Risk</span>
+          <h3 style="color:var(--green-dark)">Whitefly (सफेद मक्खी)</h3>
+          <small style="color:var(--gray-mid)">Tomato, Cotton, Chilli</small>
+        </div>
+      </div>
+      <div class="pest-card-body">
+        <p>Tiny white flies suck plant sap and spread viral diseases like leaf curl. Found on underside of leaves.</p>
+        <p><strong>Symptoms:</strong> Leaf curling, yellowing, sticky leaf surface, presence on leaf underside.</p>
+        <div class="remedy">
+          🌿 <strong>Remedy:</strong> Use yellow sticky traps. Spray Thiamethoxam 25 WG @ 100 g/acre. Reflective mulch repels whitefly. Remove infected plants.
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 8: Stem Borer (Rice/Maize) -->
+    <div class="pest-card" data-crop="rice" data-name="stem borer rice dead heart white ear">
+      <div class="pest-card-header">
+        <div class="pest-icon">🐝</div>
+        <div>
+          <span class="pest-tag tag-medium">Medium Risk</span>
+          <h3 style="color:var(--green-dark)">Stem Borer (तना छेदक)</h3>
+          <small style="color:var(--gray-mid)">Rice, Maize, Sugarcane</small>
+        </div>
+      </div>
+      <div class="pest-card-body">
+        <p>Larvae bore into stems, causing "dead heart" in vegetative stage and "white ear" during flowering.</p>
+        <p><strong>Symptoms:</strong> Central shoot drying (dead heart), empty white panicles, entry/exit holes on stems.</p>
+        <div class="remedy">
+          🌿 <strong>Remedy:</strong> Apply Carbofuran 3G granules @ 25 kg/ha in soil. Spray Chlorantraniliprole 18.5 SC @ 150 ml/acre. Clip & destroy infested shoots.
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 9: Powdery Mildew (Vegetables) -->
+    <div class="pest-card" data-crop="vegetable" data-name="powdery mildew vegetable cucurbit fungal">
+      <div class="pest-card-header">
+        <div class="pest-icon">🌫️</div>
+        <div>
+          <span class="pest-tag tag-low">Low Risk</span>
+          <h3 style="color:var(--green-dark)">Powdery Mildew (चूर्णिल आसिता)</h3>
+          <small style="color:var(--gray-mid)">Cucurbits, Peas, Grapes</small>
+        </div>
+      </div>
+      <div class="pest-card-body">
+        <p>Fungal disease favoured by dry weather with high humidity. White powdery coating appears on leaves.</p>
+        <p><strong>Symptoms:</strong> White talcum-like powder on upper leaf surface. Leaves turn yellow and dry.</p>
+        <div class="remedy">
+          🌿 <strong>Remedy:</strong> Spray wettable Sulphur 80 WP @ 3 g/L water. Spray diluted milk (1:9 ratio) as organic option. Ensure good air circulation.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Emergency Contact Banner -->
+  <div style="background:var(--gold); padding:25px 20px; text-align:center; margin:20px 0">
+    <div class="container">
+      <h3 style="color:white; margin-bottom:8px">🆘 Need urgent pest control advice?</h3>
+      <p style="color:rgba(255,255,255,0.9); margin-bottom:15px">Call Kisan Call Centre — available 24×7 in your local language</p>
+      <a href="tel:18001801551" class="btn" style="background:white; color:var(--gold); font-weight:700">
+        📞 Call 1800-180-1551 (Free)
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>🌾 KisanMitra</h4>
+        <p data-key="footer-about">Helping Indian farmers with modern agricultural advice.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-key="footer-links">Quick Links</h4>
+        <a href="../index.html">Home</a>
+        <a href="crop.html">Crop Recommendation</a>
+        <a href="schemes.html">Govt. Schemes</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-key="footer-contact">Contact Info</h4>
+        <p>📞 1800-180-1551</p>
+        <p>📧 help@kisanmitra.in</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 KisanMitra | BCA Major Project</p>
+    </div>
+  </footer>
+
+  <button id="scrollTop" onclick="scrollToTop()">↑</button>
+  <script src="../js/main.js"></script>
+  <script>
+    /* Search function: filters cards by name/keyword */
+    function searchPests() {
+      const query = document.getElementById('pest-search').value.toLowerCase();
+      document.querySelectorAll('.pest-card').forEach(card => {
+        const name = card.getAttribute('data-name') || '';
+        card.style.display = name.includes(query) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

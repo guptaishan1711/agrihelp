@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Makes the site look good on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KisanMitra – Agricultural Advisory</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <div class="nav-logo">
+        <span class="emoji">🌾</span>
+        <span>KisanMitra</span>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"           data-key="nav-home"    class="active">Home</a></li>
+        <li><a href="pages/crop.html"      data-key="nav-crop">Crop Advice</a></li>
+        <li><a href="pages/pest.html"      data-key="nav-pest">Pest &amp; Disease</a></li>
+        <li><a href="pages/schemes.html"   data-key="nav-schemes">Govt. Schemes</a></li>
+        <li><a href="pages/contact.html"   data-key="nav-contact">Contact</a></li>
+        <!-- Language Toggle -->
+        <li><button class="lang-btn" data-key="lang-btn" onclick="toggleLanguage()">हिंदी</button></li>
+      </ul>
+
+      <!-- Hamburger (shown on mobile) -->
+      <button class="hamburger" onclick="toggleNav()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title" data-key="hero-title">🌾 KisanMitra – Your Digital Farming Guide</h1>
+      <p class="hero-subtitle" data-key="hero-sub">
+        Get crop recommendations, weather updates, pest control tips, and government schemes — all in one place.
+      </p>
+      <div class="hero-buttons">
+        <a href="pages/crop.html" class="btn btn-gold" data-key="btn-get-advice">Get Crop Advice</a>
+        <a href="pages/schemes.html" class="btn btn-primary" data-key="btn-learn-more">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WEATHER STRIP ===================== -->
+  <!-- Weather data is loaded by JavaScript (loadWeather function) -->
+  <div class="weather-strip" id="weather-box">
+    <div class="weather-content">
+      <div class="weather-temp" id="w-temp">--°C</div>
+      <div class="weather-info">
+        <h3 id="w-city">Loading...</h3>
+        <p id="w-cond">--</p>
+        <p id="w-hum">Humidity: --%</p>
+        <p id="w-wind">Wind: -- km/h</p>
+      </div>
+      <div>
+        <p style="font-size:0.9rem; opacity:0.8" data-key="weather-label">Current Weather</p>
+        <p data-key="weather-feel">Feels like farming weather!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FEATURES SECTION ===================== -->
+  <section class="features">
+    <div class="container" style="text-align:center">
+      <h2 class="section-title">What We Offer</h2>
+      <p class="section-subtitle">Everything a modern Indian farmer needs, in one place</p>
+
+      <!-- Feature cards - each links to a page -->
+      <div class="features-grid">
+        <a href="pages/crop.html" class="feature-card card">
+          <div class="icon">🌱</div>
+          <h3 data-key="feat-crop">Crop Advice</h3>
+          <p>Get crop recommendations based on your soil and season</p>
+        </a>
+        <div class="feature-card card" onclick="document.getElementById('weather-box').scrollIntoView({behavior:'smooth'})">
+          <div class="icon">🌤️</div>
+          <h3 data-key="feat-weather">Weather</h3>
+          <p>Check current weather conditions for your farm</p>
+        </div>
+        <a href="pages/pest.html" class="feature-card card">
+          <div class="icon">🐛</div>
+          <h3 data-key="feat-pest">Pest Control</h3>
+          <p>Identify pests and diseases with treatment guides</p>
+        </a>
+        <a href="pages/schemes.html" class="feature-card card">
+          <div class="icon">🏛️</div>
+          <h3 data-key="feat-schemes">Govt. Schemes</h3>
+          <p>Explore government schemes you are eligible for</p>
+        </a>
+        <div class="feature-card card">
+          <div class="icon">📈</div>
+          <h3 data-key="feat-market">Market Prices</h3>
+          <p>Check today's mandi prices for your crops</p>
+        </div>
+        <a href="pages/contact.html" class="feature-card card">
+          <div class="icon">👨‍🌾</div>
+          <h3 data-key="feat-contact">Ask Expert</h3>
+          <p>Connect with our agricultural experts directly</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NOTICE BAR ===================== -->
+  <section style="padding: 30px 20px; background: var(--green-pale);">
+    <div class="container">
+      <div class="alert alert-warning">
+        📢 <strong>Kisan Helpline:</strong> Call 1800-180-1551 (Toll Free) for agricultural queries. Available Mon–Sat, 6 AM to 10 PM.
+      </div>
+      <div class="alert alert-info">
+        🌧️ <strong>Advisory:</strong> IMD forecast shows above-normal monsoon for 2025. Start preparing your Kharif field preparation now.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <!-- About Column -->
+      <div class="footer-col">
+        <h4>🌾 KisanMitra</h4>
+        <p data-key="footer-about">KisanMitra helps Indian farmers with modern agricultural advice, government scheme info, and expert guidance.</p>
+      </div>
+      <!-- Links Column -->
+      <div class="footer-col">
+        <h4 data-key="footer-links">Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="pages/crop.html">Crop Recommendation</a>
+        <a href="pages/pest.html">Pest & Disease</a>
+        <a href="pages/schemes.html">Govt. Schemes</a>
+        <a href="pages/contact.html">Contact</a>
+      </div>
+      <!-- Contact Column -->
+      <div class="footer-col">
+        <h4 data-key="footer-contact">Contact Info</h4>
+        <p>📞 Helpline: 1800-180-1551</p>
+        <p>📧 help@kisanmitra.in</p>
+        <p>🕐 Mon–Sat: 6 AM – 10 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 KisanMitra. Made with ❤️ for Indian Farmers. | BCA Major Project</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollTop" onclick="scrollToTop()" title="Back to top">↑</button>
+
+  <!-- Load our JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Government Schemes – KisanMitra</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo"><span class="emoji">🌾</span><span>KisanMitra</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html"     data-key="nav-home">Home</a></li>
+        <li><a href="crop.html"         data-key="nav-crop">Crop Advice</a></li>
+        <li><a href="pest.html"         data-key="nav-pest">Pest &amp; Disease</a></li>
+        <li><a href="schemes.html"      data-key="nav-schemes" class="active">Govt. Schemes</a></li>
+        <li><a href="contact.html"      data-key="nav-contact">Contact</a></li>
+        <li><button class="lang-btn" data-key="lang-btn" onclick="toggleLanguage()">हिंदी</button></li>
+      </ul>
+      <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1 data-key="schemes-title">🏛️ Government Schemes for Farmers</h1>
+    <p data-key="schemes-sub">Explore central and state government schemes you can benefit from</p>
+  </div>
+
+  <!-- SCHEME CATEGORY TABS -->
+  <div style="padding:25px 20px 10px; text-align:center">
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterSchemes('all', this)">All Schemes</button>
+      <button class="filter-tab"        onclick="filterSchemes('financial', this)">💰 Financial Support</button>
+      <button class="filter-tab"        onclick="filterSchemes('insurance', this)">🛡️ Insurance</button>
+      <button class="filter-tab"        onclick="filterSchemes('irrigation', this)">💧 Irrigation</button>
+      <button class="filter-tab"        onclick="filterSchemes('technology', this)">🔬 Technology</button>
+    </div>
+  </div>
+
+  <!-- SCHEMES LIST -->
+  <section class="schemes-section container">
+
+    <!-- PM-KISAN -->
+    <div class="scheme-card" data-category="financial">
+      <div class="scheme-icon">💰</div>
+      <div class="scheme-body">
+        <h3>PM-KISAN – Pradhan Mantri Kisan Samman Nidhi</h3>
+        <p>
+          Direct income support of ₹6,000 per year to all eligible farmer families across the country.
+          Amount is transferred in three equal instalments of ₹2,000 directly to the bank account.
+        </p>
+        <p><strong>Eligibility:</strong> All small and marginal farmers who own cultivable land.</p>
+        <div class="scheme-tags">
+          <span class="scheme-tag">₹6,000/year</span>
+          <span class="scheme-tag">Direct Bank Transfer</span>
+          <span class="scheme-tag">All Farmers</span>
+          <span class="scheme-tag">Central Scheme</span>
+        </div>
+        <div style="margin-top:12px">
+          <a href="https://pmkisan.gov.in" target="_blank" class="btn btn-primary" style="font-size:0.9rem; padding:8px 18px">
+            🔗 Apply Online
+          </a>
+          <span style="margin-left:10px; color:var(--gray-mid); font-size:0.88rem">📞 Helpline: 155261</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PMFBY -->
+    <div class="scheme-card" data-category="insurance">
+      <div class="scheme-icon">🛡️</div>
+      <div class="scheme-body">
+        <h3>PMFBY – Pradhan Mantri Fasal Bima Yojana</h3>
+        <p>
+          A comprehensive crop insurance scheme that provides financial support to farmers suffering crop loss/damage
+          due to unforeseen events like floods, drought, hailstorm, cyclone, and pest attacks.
+        </p>
+        <p><strong>Premium:</strong> Only 2% for Kharif, 1.5% for Rabi, 5% for Horticulture crops.</p>
+        <div class="scheme-tags">
+          <span class="scheme-tag">Crop Insurance</span>
+          <span class="scheme-tag">Low Premium</span>
+          <span class="scheme-tag">Natural Disasters</span>
+          <span class="scheme-tag">Central Scheme</span>
+        </div>
+        <div style="margin-top:12px">
+          <a href="https://pmfby.gov.in" target="_blank" class="btn btn-primary" style="font-size:0.9rem; padding:8px 18px">
+            🔗 Apply Online
+          </a>
+          <span style="margin-left:10px; color:var(--gray-mid); font-size:0.88rem">📞 Helpline: 1800-200-7710</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KCC -->
+    <div class="scheme-card" data-category="financial">
+      <div class="scheme-icon">🏦</div>
+      <div class="scheme-body">
+        <h3>Kisan Credit Card (KCC)</h3>
+        <p>
+          Provides farmers with timely access to credit for agricultural needs — seeds, fertilisers, pesticides,
+          and maintenance expenses. Offers short-term credit at subsidised interest rate of 4% per annum.
+        </p>
+        <p><strong>Credit Limit:</strong> Based on land holding and scale of finance. Up to ₹3 lakh at 4% interest.</p>
+        <div class="scheme-tags">
+          <span class="scheme-tag">4% Interest</span>
+          <span class="scheme-tag">Credit Card</span>
+          <span class="scheme-tag">All Banks</span>
+          <span class="scheme-tag">Flexible Repayment</span>
+        </div>
+        <div style="margin-top:12px">
+          <a href="https://www.nabard.org/content.aspx?id=591" target="_blank" class="btn btn-primary" style="font-size:0.9rem; padding:8px 18px">
+            🔗 Know More
+          </a>
+          <span style="margin-left:10px; color:var(--gray-mid); font-size:0.88rem">📞 Apply at nearest bank</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PMKSY -->
+    <div class="scheme-card" data-category="irrigation">
+      <div class="scheme-icon">💧</div>
+      <div class="scheme-body">
+        <h3>PMKSY – Pradhan Mantri Krishi Sinchayee Yojana</h3>
+        <p>
+          "Har Khet Ko Pani, More Crop Per Drop" — aims to expand cultivable area under irrigation and
+          improve on-farm water use efficiency. Provides subsidy on drip and sprinkler irrigation systems.
+        </p>
+        <p><strong>Subsidy:</strong> Up to 55% for small farmers, 45% for other farmers on micro-irrigation.</p>
+        <div class="scheme-tags">
+          <span class="scheme-tag">Drip Irrigation</span>
+          <span class="scheme-tag">55% Subsidy</span>
+          <span class="scheme-tag">Water Efficiency</span>
+          <span class="scheme-tag">Central Scheme</span>
+        </div>
+        <div style="margin-top:12px">
+          <a href="https://pmksy.gov.in" target="_blank" class="btn btn-primary" style="font-size:0.9rem; padding:8px 18px">
+            🔗 Apply Online
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soil Health Card -->
+    <div class="scheme-card" data-category="technology">
+      <div class="scheme-icon">🔬</div>
+      <div class="scheme-body">
+        <h3>Soil Health Card Scheme (मृदा स्वास्थ्य कार्ड)</h3>
+        <p>
+          Free soil testing and issuance of Soil Health Cards to farmers. The card carries crop-wise
+          recommendations for nutrients and fertilisers, helping farmers improve productivity and reduce costs.
+        </p>
+        <p><strong>Benefit:</strong> Free soil test every 2 years with fertiliser recommendations for 12 parameters.</p>
+        <div class="scheme-tags">
+          <span class="scheme-tag">Free Soil Test</span>
+          <span class="scheme-tag">Fertiliser Guide</span>
+          <span class="scheme-tag">Every 2 Years</span>
+          <span class="scheme-tag">Central Scheme</span>
+        </div>
+        <div style="margin-top:12px">
+          <a href="https://soilhealth.dac.gov.in" target="_blank" class="btn btn-primary" style="font-size:0.9rem; padding:8px 18px">
+            🔗 Check Your Card
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- eNAM -->
+    <div class="scheme-card" data-category="technology">
+      <div class="scheme-icon">📱</div>
+      <div class="scheme-body">
+        <h3>eNAM – National Agriculture Market</h3>
+        <p>
+          An online trading platform for agricultural commodities. Farmers can sell their produce online
+          to buyers across India, getting better prices without middlemen. Over 1000 mandis connected.
+        </p>
+        <p><strong>Benefit:</strong> Better price discovery, transparent bidding, direct payment to bank account.</p>
+        <div class="scheme-tags">
+          <span class="scheme-tag">Online Mandi</span>
+          <span class="scheme-tag">Better Prices</span>
+          <span class="scheme-tag">1000+ Mandis</span>
+          <span class="scheme-tag">No Middlemen</span>
+        </div>
+        <div style="margin-top:12px">
+          <a href="https://enam.gov.in" target="_blank" class="btn btn-primary" style="font-size:0.9rem; padding:8px 18px">
+            🔗 Register on eNAM
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RKVY -->
+    <div class="scheme-card" data-category="financial">
+      <div class="scheme-icon">🌱</div>
+      <div class="scheme-body">
+        <h3>RKVY – Rashtriya Krishi Vikas Yojana</h3>
+        <p>
+          Provides financial assistance to states for agricultural development projects. Includes support for
+          infrastructure, horticulture, animal husbandry, fisheries, and agri-startups through RAFTAAR.
+        </p>
+        <p><strong>Benefit:</strong> State-level grants for agricultural infrastructure and innovation.</p>
+        <div class="scheme-tags">
+          <span class="scheme-tag">Infrastructure</span>
+          <span class="scheme-tag">State Grants</span>
+          <span class="scheme-tag">Agri-Startups</span>
+          <span class="scheme-tag">Horticulture</span>
+        </div>
+        <div style="margin-top:12px">
+          <a href="https://rkvy.nic.in" target="_blank" class="btn btn-primary" style="font-size:0.9rem; padding:8px 18px">
+            🔗 Know More
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ELIGIBILITY CHECKER (Simple JS tool) -->
+  <div style="background:var(--green-pale); padding:50px 20px; margin-top:10px">
+    <div class="container" style="max-width:650px; margin:0 auto; text-align:center">
+      <h2 class="section-title">🔍 Quick Eligibility Check</h2>
+      <p class="section-subtitle">Answer 2 questions to find relevant schemes</p>
+
+      <div class="card" style="text-align:left; padding:30px">
+        <div class="form-group">
+          <label>Do you own agricultural land?</label>
+          <select id="elig-land">
+            <option value="">-- Select --</option>
+            <option value="yes-small">Yes, less than 2 hectares (Small/Marginal)</option>
+            <option value="yes-large">Yes, more than 2 hectares</option>
+            <option value="no">No, I am a tenant/sharecropper</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>What is your primary need?</label>
+          <select id="elig-need">
+            <option value="">-- Select --</option>
+            <option value="income">Regular income support</option>
+            <option value="insurance">Crop loss protection</option>
+            <option value="loan">Affordable credit/loan</option>
+            <option value="irrigation">Irrigation support</option>
+            <option value="market">Selling at better prices</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="checkEligibility()">
+          Check Schemes
+        </button>
+
+        <!-- Result -->
+        <div id="elig-result" style="display:none; margin-top:20px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>🌾 KisanMitra</h4>
+        <p>Helping Indian farmers with modern agricultural advice.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="../index.html">Home</a>
+        <a href="crop.html">Crop Recommendation</a>
+        <a href="pest.html">Pest &amp; Disease</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <p>📞 1800-180-1551</p>
+        <p>📧 help@kisanmitra.in</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 KisanMitra | BCA Major Project</p>
+    </div>
+  </footer>
+
+  <button id="scrollTop" onclick="scrollToTop()">↑</button>
+  <script src="../js/main.js"></script>
+  <script>
+    /* Filter scheme cards by category */
+    function filterSchemes(cat, tabEl) {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tabEl.classList.add('active');
+      document.querySelectorAll('.scheme-card').forEach(card => {
+        const c = card.getAttribute('data-category');
+        card.style.display = (cat === 'all' || c === cat) ? 'flex' : 'none';
+      });
+    }
+
+    /* Simple eligibility checker */
+    function checkEligibility() {
+      const land = document.getElementById('elig-land').value;
+      const need = document.getElementById('elig-need').value;
+      if (!land || !need) { alert('Please answer both questions.'); return; }
+
+      const map = {
+        income:    '💰 <strong>PM-KISAN</strong> – ₹6,000/year income support',
+        insurance: '🛡️ <strong>PMFBY</strong> – Crop insurance at low premium',
+        loan:      '🏦 <strong>Kisan Credit Card</strong> – Credit at 4% interest',
+        irrigation:'💧 <strong>PMKSY</strong> – Up to 55% subsidy on irrigation',
+        market:    '📱 <strong>eNAM</strong> – Sell directly online at better prices',
+      };
+
+      const result = document.getElementById('elig-result');
+      result.style.display = 'block';
+      result.innerHTML = `
+        <div class="alert alert-success">
+          ✅ Based on your answers, we recommend: <br/><br/>
+          ${map[need]}<br/>
+          ${land === 'yes-small' ? '💰 Also check <strong>PM-KISAN</strong> for income support.' : ''}
+          <br/><br/>
+          <a href="contact.html" class="btn btn-primary" style="font-size:0.9rem; padding:9px 20px">
+            📞 Talk to an expert for full guidance
+          </a>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

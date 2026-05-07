@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Recommendation – KisanMitra</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="emoji">🌾</span>
+        <span>KisanMitra</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html"         data-key="nav-home">Home</a></li>
+        <li><a href="crop.html"             data-key="nav-crop" class="active">Crop Advice</a></li>
+        <li><a href="pest.html"             data-key="nav-pest">Pest &amp; Disease</a></li>
+        <li><a href="schemes.html"          data-key="nav-schemes">Govt. Schemes</a></li>
+        <li><a href="contact.html"          data-key="nav-contact">Contact</a></li>
+        <li><button class="lang-btn" data-key="lang-btn" onclick="toggleLanguage()">हिंदी</button></li>
+      </ul>
+      <button class="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE HEADER ===================== -->
+  <div class="page-header">
+    <h1 data-key="crop-title">🌱 Crop Recommendation</h1>
+    <p data-key="crop-sub">Fill in your field details and get the best crop suggestion</p>
+  </div>
+
+  <!-- ===================== RECOMMENDATION FORM ===================== -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-card">
+
+        <!-- Tip box -->
+        <div class="alert alert-info" style="margin-bottom:25px">
+          💡 Fill all fields accurately for the best recommendation. All fields are required.
+        </div>
+
+        <!-- State & Soil (side by side on desktop) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="state" data-key="label-state">Select State</label>
+            <select id="state">
+              <option value="">-- Select State --</option>
+              <option>Punjab</option>
+              <option>Haryana</option>
+              <option>Uttar Pradesh</option>
+              <option>Madhya Pradesh</option>
+              <option>Rajasthan</option>
+              <option>Maharashtra</option>
+              <option>Gujarat</option>
+              <option>Andhra Pradesh</option>
+              <option>Karnataka</option>
+              <option>Tamil Nadu</option>
+              <option>West Bengal</option>
+              <option>Bihar</option>
+              <option>Odisha</option>
+              <option>Chhattisgarh</option>
+              <option>Jharkhand</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="soil" data-key="label-soil">Soil Type</label>
+            <select id="soil">
+              <option value="">-- Select Soil --</option>
+              <option value="clay">Clay Soil (चिकनी मिट्टी)</option>
+              <option value="loamy">Loamy Soil (दोमट मिट्टी)</option>
+              <option value="sandy">Sandy Soil (बालुई मिट्टी)</option>
+              <option value="black">Black Soil (काली मिट्टी)</option>
+              <option value="red">Red Soil (लाल मिट्टी)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Season & Area -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="season" data-key="label-season">Season (मौसम)</label>
+            <select id="season">
+              <option value="">-- Select Season --</option>
+              <option value="kharif">Kharif (June – October)</option>
+              <option value="rabi">Rabi (November – April)</option>
+              <option value="zaid">Zaid (March – June)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="area" data-key="label-area">Field Area (Acres)</label>
+            <input type="number" id="area" placeholder="e.g. 2.5" min="0.1" step="0.1" />
+          </div>
+        </div>
+
+        <!-- Rainfall & Temperature -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rainfall" data-key="label-rainfall">Annual Rainfall (mm)</label>
+            <input type="number" id="rainfall" placeholder="e.g. 800" min="50" max="3000" />
+            <small style="color:var(--gray-mid)">Average yearly rainfall in your area</small>
+          </div>
+
+          <div class="form-group">
+            <label for="temperature" data-key="label-temp">Average Temperature (°C)</label>
+            <input type="number" id="temperature" placeholder="e.g. 28" min="5" max="50" />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button class="btn btn-primary" style="width:100%; font-size:1.1rem; padding:15px"
+                onclick="getCropRecommendation()" data-key="btn-recommend">
+          🌾 Get Recommendation
+        </button>
+
+        <!-- RESULT BOX (hidden until user submits) -->
+        <div class="result-box" id="crop-result">
+          <h3 data-key="result-title">✅ Recommended Crops for Your Field:</h3>
+          <ul id="crop-list"></ul>
+
+          <div style="margin-top:15px; padding-top:15px; border-top:1px solid #b7e4c7">
+            <strong style="color:var(--green-dark)">💊 Fertiliser Tip:</strong>
+            <p style="color:var(--gray-mid); font-size:0.93rem; margin-top:5px">
+              Apply NPK 120:60:40 kg/ha for cereal crops. Use organic compost for better soil health.
+              Soil test every 2 years for best results.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Reference Table: Soil Types -->
+      <div class="card" style="margin-top:30px">
+        <h3 style="color:var(--green-dark); margin-bottom:15px">📋 Soil Type Reference Guide</h3>
+        <div style="overflow-x:auto">
+          <table style="width:100%; border-collapse:collapse; font-size:0.9rem">
+            <thead>
+              <tr style="background:var(--green-mid); color:white">
+                <th style="padding:10px; text-align:left">Soil Type</th>
+                <th style="padding:10px; text-align:left">Best For</th>
+                <th style="padding:10px; text-align:left">States</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#f9f9f9">
+                <td style="padding:10px">🟤 Black (Regur)</td>
+                <td style="padding:10px">Cotton, Wheat, Sorghum</td>
+                <td style="padding:10px">Maharashtra, MP, Gujarat</td>
+              </tr>
+              <tr>
+                <td style="padding:10px">🟫 Loamy</td>
+                <td style="padding:10px">Wheat, Maize, Vegetables</td>
+                <td style="padding:10px">Punjab, UP, Haryana</td>
+              </tr>
+              <tr style="background:#f9f9f9">
+                <td style="padding:10px">🟡 Sandy</td>
+                <td style="padding:10px">Bajra, Groundnut, Millets</td>
+                <td style="padding:10px">Rajasthan, Gujarat</td>
+              </tr>
+              <tr>
+                <td style="padding:10px">🔴 Red</td>
+                <td style="padding:10px">Groundnut, Ragi, Maize</td>
+                <td style="padding:10px">Karnataka, AP, Tamil Nadu</td>
+              </tr>
+              <tr style="background:#f9f9f9">
+                <td style="padding:10px">⬛ Clay</td>
+                <td style="padding:10px">Rice, Sugarcane, Jute</td>
+                <td style="padding:10px">West Bengal, Bihar, Odisha</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>🌾 KisanMitra</h4>
+        <p data-key="footer-about">Helping Indian farmers with modern agricultural advice.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-key="footer-links">Quick Links</h4>
+        <a href="../index.html">Home</a>
+        <a href="pest.html">Pest &amp; Disease</a>
+        <a href="schemes.html">Govt. Schemes</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-key="footer-contact">Contact Info</h4>
+        <p>📞 1800-180-1551</p>
+        <p>📧 help@kisanmitra.in</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 KisanMitra | BCA Major Project</p>
+    </div>
+  </footer>
+
+  <button id="scrollTop" onclick="scrollToTop()">↑</button>
+  <script src="../js/main.js"></script>
+</body>
+</html>
